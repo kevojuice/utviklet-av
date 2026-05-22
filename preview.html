@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Utviklet Av — Preview</title>
+<style>
+  body {
+    font-family: "Open Sans", system-ui, -apple-system, sans-serif;
+    background: #062430;
+    color: #f3f3f3;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header, footer {
+    padding: 40px;
+    text-align: center;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .card {
+    background: #ffffff;
+    color: #1a1a1a;
+    padding: 24px 32px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .card.dark {
+    background: #062430;
+    color: #ffffff;
+  }
+  h2 { margin: 0 0 16px; font-size: 18px; font-weight: 600; }
+  .hint { color: #94a3b8; font-size: 13px; text-align: center; margin-top: 8px; }
+</style>
+
+<!-- Same CSS the plugin ships -->
+<link rel="stylesheet" href="assets/utviklet-av.css">
+<style>
+  :root {
+    --utvav-bg: #03aca8;
+    --utvav-text: #ffffff;
+    --utvav-logo-w: 100px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Utviklet Av — preview</h1>
+  <p>Hover (or tab to) the logo to see the tooltip.</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>On a light footer</h2>
+    <div class="utvav-wrap">
+      <span class="utvav-pre">Utviklet av:</span>
+      <span class="utvav-tip" tabindex="0">
+        <a class="utvav-logo-link" href="https://utavboksen.no/nettside" target="_blank" rel="noopener noreferrer">
+          <img src="assets/ut-av-boksen-logo.svg" alt="Utviklet av Ut av Boksen" />
+        </a>
+        <span class="utvav-tooltip" role="tooltip">
+          <a href="https://utavboksen.no/nettside" target="_blank" rel="noopener noreferrer">
+            Skal vi jobbe sammen?
+          </a>
+        </span>
+      </span>
+    </div>
+    <p class="hint">Default colors: teal #03aca8 / white text</p>
+  </div>
+
+  <div class="card dark">
+    <h2>On a dark footer</h2>
+    <div class="utvav-wrap">
+      <span class="utvav-pre">Utviklet av:</span>
+      <span class="utvav-tip" tabindex="0">
+        <a class="utvav-logo-link" href="https://utavboksen.no/nettside" target="_blank" rel="noopener noreferrer">
+          <img src="assets/ut-av-boksen-logo.svg" alt="Utviklet av Ut av Boksen" />
+        </a>
+        <span class="utvav-tooltip" role="tooltip">
+          <a href="https://utavboksen.no/nettside" target="_blank" rel="noopener noreferrer">
+            Skal vi jobbe sammen?
+          </a>
+        </span>
+      </span>
+    </div>
+    <p class="hint">Same widget — pre-text inherits surrounding color</p>
+  </div>
+
+  <div class="card" style="--utvav-bg:#de5c26;">
+    <h2>Alternative color (orange) — same widget, theme overridden</h2>
+    <div class="utvav-wrap">
+      <span class="utvav-pre">Utviklet av:</span>
+      <span class="utvav-tip" tabindex="0">
+        <a class="utvav-logo-link" href="https://utavboksen.no/nettside" target="_blank" rel="noopener noreferrer">
+          <img src="assets/ut-av-boksen-logo.svg" alt="Utviklet av Ut av Boksen" />
+        </a>
+        <span class="utvav-tooltip" role="tooltip">
+          <a href="https://utavboksen.no/nettside" target="_blank" rel="noopener noreferrer">
+            Skal vi jobbe sammen?
+          </a>
+        </span>
+      </span>
+    </div>
+    <p class="hint">Shows the icon-only variant with a custom tooltip background</p>
+  </div>
+</main>
+
+<footer>
+  <p>This page only exists to visually verify the plugin output. The real plugin renders the same markup via the [utviklet_av] shortcode.</p>
+</footer>
+</body>
+</html>

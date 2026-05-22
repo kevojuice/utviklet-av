@@ -1,0 +1,71 @@
+<!--
+  Utviklet Av — Webflow embed (CDN edition)
+  -----------------------------------------------------------------
+  ONE LINE. Paste this into a Webflow "Embed" element wherever you
+  want the credit to appear (footer is typical).
+
+  When you push an update to the GitHub repo, jsDelivr serves the
+  new version to every site that includes this snippet — no need
+  to touch each Webflow project.
+
+  Per-site overrides (optional): add data-* attributes, e.g.
+    data-bg="#de5c26"
+    data-text="Trenger du nettside?"
+    data-url="https://utavboksen.no/kontakt"
+  See cdn/DEPLOY.md for the full list.
+-->
+
+<script src="https://cdn.jsdelivr.net/gh/kevojuice/utviklet-av@latest/cdn/utviklet-av.js" defer></script>
+
+
+<!--
+  Optional: if you'd rather pin the placement instead of letting the
+  loader auto-mount, also add this div where you want it to appear:
+
+    <div id="utviklet-av"></div>
+-->
+
+
+<!--
+  Legacy inline version (no CDN, fully self-contained) kept below
+  for reference. Use this only if you can't / don't want to rely on
+  the CDN. Otherwise the one-liner above is the recommended path.
+-->
+
+<!--
+<style>
+  .utvav-wrap{display:inline-flex;align-items:center;gap:.5rem;line-height:1.25}
+  .utvav-wrap .utvav-pre{font-size:14px;color:inherit}
+  .utvav-wrap .utvav-tip{position:relative;display:inline-block;outline:none}
+  .utvav-wrap .utvav-logo-link{display:inline-block;line-height:0}
+  .utvav-wrap .utvav-tip img{width:120px;height:auto;vertical-align:middle}
+  .utvav-wrap .utvav-tooltip{position:absolute;bottom:calc(100% + 12px);left:50%;
+    transform:translate3d(-50%,10px,0);background:#03aca8;color:#fff;
+    font-family:"Open Sans",system-ui,sans-serif;font-size:13px;line-height:1.25;
+    white-space:nowrap;padding:8px 12px;border-radius:6px;visibility:hidden;
+    opacity:0;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;
+    z-index:1000;pointer-events:none}
+  .utvav-wrap .utvav-tooltip a{color:#fff;text-decoration:none;display:inline-block}
+  .utvav-wrap .utvav-tooltip a:hover{text-decoration:underline}
+  .utvav-wrap .utvav-tooltip::after{content:"";position:absolute;top:100%;left:50%;
+    transform:translateX(-50%);border:6px solid transparent;border-top-color:#03aca8}
+  .utvav-wrap .utvav-tip:hover .utvav-tooltip,
+  .utvav-wrap .utvav-tip:focus-within .utvav-tooltip{
+    visibility:visible;opacity:1;transform:translate3d(-50%,0,0);pointer-events:auto;
+    transition:opacity .2s ease,transform .2s ease,visibility 0s linear 0s}
+</style>
+
+<div class="utvav-wrap">
+  <span class="utvav-pre">Utviklet av:</span>
+  <span class="utvav-tip" tabindex="0">
+    <a class="utvav-logo-link" href="https://utavboksen.no/nettside" target="_blank" rel="noopener noreferrer">
+      <img src="LOGO_URL" alt="Utviklet av Ut av Boksen" />
+    </a>
+    <span class="utvav-tooltip" role="tooltip">
+      <a href="https://utavboksen.no/nettside" target="_blank" rel="noopener noreferrer">
+        Skal vi jobbe sammen?
+      </a>
+    </span>
+  </span>
+</div>
+-->

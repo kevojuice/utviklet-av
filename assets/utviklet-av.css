@@ -1,0 +1,96 @@
+/*
+ * Utviklet Av — footer credit widget
+ * Mirrors the tooltip-on-hover pattern used on utavboksen.no
+ * Colors are injected as CSS variables by the plugin (--utvav-bg, --utvav-text, --utvav-logo-w)
+ */
+
+.utvav-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: inherit;
+	line-height: 1.25;
+}
+
+.utvav-pre {
+	color: inherit;
+	font-size: 14px;
+}
+
+.utvav-tip {
+	position: relative;
+	display: inline-block;
+	outline: none;
+}
+
+.utvav-logo-link {
+	display: inline-block;
+	line-height: 0;
+}
+
+.utvav-tip img {
+	width: var(--utvav-logo-w, 100px);
+	height: auto;
+	vertical-align: middle;
+	display: inline-block;
+}
+
+.utvav-tooltip {
+	position: absolute;
+	bottom: calc(100% + 12px);
+	left: 50%;
+	transform: translate3d(-50%, 10px, 0);
+	background-color: var(--utvav-bg, #03aca8);
+	color: var(--utvav-text, #ffffff);
+	font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 13px;
+	line-height: 1.25;
+	text-align: center;
+	white-space: nowrap;
+	padding: 8px 12px;
+	border-radius: 6px;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+	z-index: 1000;
+	pointer-events: none;
+}
+
+.utvav-tooltip a {
+	color: var(--utvav-text, #ffffff);
+	text-decoration: none;
+	display: inline-block;
+}
+
+.utvav-tooltip a:hover,
+.utvav-tooltip a:focus {
+	text-decoration: underline;
+}
+
+.utvav-tooltip::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border-width: 6px;
+	border-style: solid;
+	border-color: var(--utvav-bg, #03aca8) transparent transparent transparent;
+}
+
+/* Reveal */
+.utvav-tip:hover .utvav-tooltip,
+.utvav-tip:focus .utvav-tooltip,
+.utvav-tip:focus-within .utvav-tooltip {
+	visibility: visible;
+	opacity: 1;
+	transform: translate3d(-50%, 0, 0);
+	pointer-events: auto;
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0s;
+}
+
+/* Auto-footer placement when the auto-inject option is on */
+.utvav-auto-footer {
+	text-align: center;
+	padding: 1rem;
+}
